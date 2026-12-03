@@ -4,7 +4,6 @@ import java.sql.*;
 import java.util.ArrayList;
 
 public class ConexionDB {
-    //Clase para administrar las funciones CRUD en un ArrayList
     private static String url;
     private static String usuario;
     private static String password;

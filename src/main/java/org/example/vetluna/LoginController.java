@@ -16,7 +16,6 @@ import java.sql.SQLException;
 
 public class LoginController {
 
-    private static final String urlPredeterminada = "jdbc:mysql://localhost:3306/VeterinariaLuna";
 
 
     @FXML
@@ -49,7 +48,7 @@ public class LoginController {
             return;
         }
 
-        ConexionDB.configurar(urlPredeterminada, usuario, password);
+        ConexionDB.configurar("jdbc:mysql://localhost:3306/VeterinariaLuna", usuario, password);
 
         try (Connection conexion = ConexionDB.abrirConexion()) {
 
