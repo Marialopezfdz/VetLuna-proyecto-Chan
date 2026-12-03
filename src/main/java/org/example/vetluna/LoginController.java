@@ -1,6 +1,6 @@
 package org.example.vetluna;
 
-import javafx.event.ActionEvent;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -16,4 +16,98 @@ import java.sql.SQLException;
 
 public class LoginController {
 
+    private static final String urlPredeterminada = "jdbc:mysql://localhost:3306/VeterinariaLuna";
+
+
+    @FXML
+    private TextField usuarioTextfield;
+    @FXML
+    private TextField passwordTextfield;
+
+    @FXML
+    private Label welcomeText;
+
+
+
+
+    @FXML
+    public void ingresar() {
+        String usuario = usuarioTextfield.getText() == null
+                ? "" : usuarioTextfield.getText().trim();
+        String password = passwordTextfield.getText() == null
+                ? "" : passwordTextfield.getText();
+
+
+        if (usuario.isEmpty()) {
+            mostrarAlerta("Datos incompletos", "Error", Alert.AlertType.ERROR);
+            usuarioTextfield.requestFocus();
+            return;
+        }
+        if (password.isEmpty()) {
+            mostrarAlerta("Datos incompletos", "Error", Alert.AlertType.ERROR);
+            passwordTextfield.requestFocus();
+            return;
+        }
+
+        ConexionDB.configurar(urlPredeterminada, usuario, password);
+
+        try (Connection conexion = ConexionDB.abrirConexion()) {
+
+            if (conexion.isValid(2)) {
+
+                mostrarAlerta(
+                        "Conexión establecida correctamente.",
+                        "Conexión exitosa",
+                        Alert.AlertType.INFORMATION
+
+                );
+                System.out.println("Conexion exitosa ");
+                System.out.println("Base de datos: " + conexion.getCatalog());
+
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("VeterinariaApplication-view.fxml")
+                );
+
+                Scene scene = new Scene(loader.load());
+
+                Stage ventanaPrincipal = new Stage();
+                ventanaPrincipal.setTitle("Veterinaria Luna");
+                ventanaPrincipal.setScene(scene);
+                ventanaPrincipal.show();
+
+                Stage ventanaLogin = (Stage) welcomeText.getScene().getWindow();
+                ventanaLogin.close();
+            }
+
+        } catch (SQLException | IOException e) {
+
+            mostrarAlerta(
+                    "No se pudo conectar a PostgreSQL:\n" + e.getMessage(),
+                    "Error de conexion",
+                    Alert.AlertType.ERROR
+            );
+        }
+    }
+
+
+    private void mostrarAlerta (String mensaje, String titulo, Alert.AlertType tipo){
+        Alert alerta = new Alert(tipo);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        Stage stage = null;
+
+        if (welcomeText.getScene() != null) {
+            stage = (Stage) welcomeText.getScene().getWindow();
+        }
+
+        if (stage != null) {
+            alerta.initOwner(stage);
+
+        }
+        alerta.showAndWait();
+    }
 }
+
+
+
