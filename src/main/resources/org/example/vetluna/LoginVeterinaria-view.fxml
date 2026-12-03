@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="601.0" prefWidth="1008.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox alignment="CENTER_LEFT" fillWidth="false" layoutX="473.0" layoutY="54.0" prefHeight="475.0" prefWidth="783.0">
+         <padding>
+            <Insets bottom="60.0" left="60.0" right="60.0" top="60.0" />
+         </padding>
+         <children>
+            <Label alignment="TOP_LEFT" contentDisplay="TOP" prefHeight="49.0" prefWidth="224.0" text="Bienvenido">
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+               <font>
+                  <Font name="Book Antiqua Bold" size="33.0" />
+               </font>
+            </Label>
+            <Label prefHeight="218.0" prefWidth="450.0" text="Ingrese sus credenciales para continuar">
+               <font>
+                  <Font name="Arial" size="12.0" />
+               </font>
+               <padding>
+                  <Insets bottom="30.0" />
+               </padding>
+            </Label>
+            <Label text="Usuario o correo electronico" />
+            <TextField prefHeight="16.0" prefWidth="278.0">
+               <padding>
+                  <Insets bottom="50.0" />
+               </padding>
+            </TextField>
+            <Label text="Contraseña" />
+            <TextField prefHeight="16.0" prefWidth="278.0" />
+            <Label />
+            <Button mnemonicParsing="false" prefHeight="190.0" prefWidth="256.0" text="Iniciar Sesion" />
+            <Label prefHeight="15.0" prefWidth="366.0" text="¿Problemas para iniciar sesion? Contacte a un administrador" textFill="#0051f2">
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <padding>
+                  <Insets top="20.0" />
+               </padding>
+            </Label>
+         </children>
+      </VBox>
+      <VBox layoutX="-14.0" layoutY="-53.0" prefHeight="655.0" prefWidth="516.0" style="-fx-background-color: #32a899;" />
+      <Label layoutX="66.0" layoutY="70.0" prefHeight="66.0" prefWidth="338.0" text="Clinica">
+         <font>
+            <Font name="Arial Bold" size="50.0" />
+         </font>
+      </Label>
+      <Label layoutX="66.0" layoutY="136.0" text="Veterinaria Luna">
+         <font>
+            <Font name="Arial Bold" size="50.0" />
+         </font>
+      </Label>
+      <Label layoutX="126.0" layoutY="290.0" text="Gestion de citas e historial clinico ">
+         <font>
+            <Font name="Arial Bold Italic" size="19.0" />
+         </font>
+      </Label>
+      <Label layoutX="262.0" layoutY="312.0" text="en un solo lugar">
+         <font>
+            <Font name="Arial Bold Italic" size="19.0" />
+         </font>
+      </Label>
+   </children>
+</Pane>

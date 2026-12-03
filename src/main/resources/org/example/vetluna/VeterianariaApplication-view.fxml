@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="562.0" prefWidth="879.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Pane layoutX="-5.0" prefHeight="42.0" prefWidth="885.0" style="-fx-background-color: #32a899;">
+         <children>
+            <Label layoutX="29.0" layoutY="13.0" text="Veterinaria Luna">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
+         </children>
+      </Pane>
+      <VBox layoutY="42.0" prefHeight="523.0" prefWidth="171.0" style="-fx-background-color: #badbd7;">
+         <children>
+            <Label alignment="CENTER_RIGHT" text="Menu">
+               <font>
+                  <Font name="System Bold" size="21.0" />
+               </font>
+               <padding>
+                  <Insets left="20.0" top="10.0" />
+               </padding>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+            </Label>
+            <Button mnemonicParsing="false" prefHeight="34.0" prefWidth="135.0" text="Panel Principal">
+               <VBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" prefHeight="34.0" prefWidth="135.0" text="Clientes y mascotas">
+               <VBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" prefHeight="34.0" prefWidth="135.0" text="Agenda de citas">
+               <VBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" prefHeight="34.0" prefWidth="135.0" text="Expediente clinico">
+               <VBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" prefHeight="34.0" prefWidth="135.0" text="Pagos">
+               <VBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" prefHeight="6.0" prefWidth="115.0" text="Configuracion">
+               <VBox.margin>
+                  <Insets left="10.0" top="200.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+      <VBox layoutX="187.0" layoutY="216.0" prefHeight="216.0" prefWidth="293.0">
+         <children>
+            <Label text="Accesos rapidos" />
+            <Button mnemonicParsing="false" prefHeight="41.0" prefWidth="274.0" text="Agendar citas">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" prefHeight="42.0" prefWidth="273.0" text="Registrar mascota">
+               <VBox.margin>
+                  <Insets bottom="10.0" top="10.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false" prefHeight="43.0" prefWidth="274.0" text="Capturar cobro" />
+         </children>
+      </VBox>
+      <Label layoutX="213.0" layoutY="108.0" prefHeight="26.0" prefWidth="303.0" text="Buenos dias">
+         <font>
+            <Font name="Bodoni MT Bold" size="39.0" />
+         </font>
+      </Label>
+      <VBox layoutX="491.0" layoutY="216.0" prefHeight="259.0" prefWidth="377.0">
+         <children>
+            <Label text="Proximas citas" />
+            <TableView prefHeight="218.0" prefWidth="360.0">
+              <columns>
+                <TableColumn prefWidth="75.0" text="Horas" />
+                <TableColumn prefWidth="75.0" text="Mascota" />
+                  <TableColumn prefWidth="75.0" text="Servicio" />
+                  <TableColumn prefWidth="75.0" text="Medico" />
+                  <TableColumn prefWidth="75.0" text="Estado" />
+              </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </children>
+</Pane>
