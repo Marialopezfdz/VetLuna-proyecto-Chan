@@ -1,7 +1,6 @@
 package org.example.vetluna;
 
 import java.sql.*;
-import java.util.ArrayList;
 
 public class ConexionDB {
     private static String url;
