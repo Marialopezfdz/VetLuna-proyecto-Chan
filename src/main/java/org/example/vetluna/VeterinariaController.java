@@ -5,12 +5,14 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import java.net.URL;
+import java.sql.SQLException;
 import java.util.ResourceBundle;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Window;
 
 public class VeterinariaController {
     @FXML
@@ -29,7 +31,7 @@ public class VeterinariaController {
     @FXML
     private TableColumn<?, ?> colMedico;
     @FXML
-    private TableView<?> tblListaDeClientes;
+    private TableView<Cliente> tblListaDeClientes;
     @FXML
     private TableColumn<?, ?> ColServicio;
 
@@ -228,6 +230,36 @@ public class VeterinariaController {
     @FXML
     private TextField txtMontoPago;
 
+    // PESTAÑA 1: PANEL PRINCIPAL
+
+    private ConexionDB proximasCitas;
+    private Citas proximaCitaSeleccionada;
+
+    // PESTAÑA 2: CLIENTES
+
+    private ConexionDB clientes;
+    private Cliente clienteSeleccionado;
+
+    // PESTAÑA 3: MASCOTAS
+
+    private ConexionDB mascotas;
+    private Mascota mascotaSeleccionada;
+
+    // PESTAÑA 4: AGENDA DE CITAS
+
+    private ConexionDB citas;
+    private Citas citaAgendadaSeleccionada;
+
+    // PESTAÑA 5: EXPEDIENTE CLINICO
+
+    private ConexionDB historialAtenciones;
+    private ExpedienteClinico historialSeleccionado;
+
+    // PESTAÑA 6: PAGOS
+
+    private ConexionDB pagos;
+    private Pagos pagoSeleccionado;
+
     @FXML
     void initialize() {
         colHora.setCellValueFactory(new PropertyValueFactory<>("hora"));
@@ -261,6 +293,313 @@ public class VeterinariaController {
         colMontoPagosPeriodo.setCellValueFactory(new PropertyValueFactory<>("monto"));
         colMetodoPagosPeriodo.setCellValueFactory(new PropertyValueFactory<>("metodoPago"));
 
+
+        tblProximasCitas.getSelectionModel().selectedItemProperty().addListener(
+                ((observable, oldValue, newValue) -> {
+                    cargarDetalleCita();
+                })
+        );
+
+        tblListaDeClientes.getSelectionModel().selectedItemProperty().addListener(
+                ((observable, oldValue, newValue) -> {
+                    seleccionarCliente();
+                })
+        );
+
+        tblListaMascotas.getSelectionModel().selectedItemProperty().addListener(
+                ((observable, oldValue, newValue) -> {
+                    seleccionarMascota();
+                })
+        );
+
+        tblListadeProximasCitasAgendrCitas.getSelectionModel().selectedItemProperty().addListener(
+                ((observable, oldValue, newValue) -> {
+                    seleccionarCitaAgendada();
+                })
+        );
+
+        tblHistorialAtenciones.getSelectionModel().selectedItemProperty().addListener(
+                ((observable, oldValue, newValue) -> {
+                    cargarDetalleHistorialAtenciones();
+                })
+        );
+
+        tblPagosPorPeriodo.getSelectionModel().selectedItemProperty().addListener(
+                ((observable, oldValue, newValue) -> {
+                    seleccionarPago();
+                })
+        );
+
+        // BOTONES DE LA PESTAÑA CLIENTES
+
+        bttnBuscarCliente.setOnAction(event -> buscarCliente());
+
+        btnNuevoCliente.setOnAction(event -> nuevoCliente());
+
+        btnGuardarCambiosNuevoCliente.setOnAction(event -> guardarCliente());
+
+        btnMostrarClientes.setOnAction(event -> mostrarTodosClientes());
+
+        textFieldBuscarIdoNombreCliente.setOnAction(event -> buscarCliente());
+
+        cargarTodosDatos();
+
+    }
+
+    // PESTAÑA 1: PANEL PRINCIPAL
+
+    private void cargarTblProximasCitas() {
+    }
+
+    private void cargarDetalleCita() {
+    }
+
+    // PESTAÑA 2: CLIENTES
+
+    private void cargarTblClientes() {
+        if (clientes == null) {
+            clientes = new ConexionDB();
+        }
+        try {
+            ObservableList<Cliente> listaClientes =
+                    FXCollections.observableArrayList(clientes.getClientes());
+            tblListaDeClientes.setItems(listaClientes);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            mostrarAlerta("No se pudieron cargar los clientes: " + e.getMessage(),
+                    "Error al cargar clientes", Alert.AlertType.ERROR);
+        }
+    }
+
+    @FXML
+    private void buscarCliente() {
+        String criterio = textFieldBuscarIdoNombreCliente.getText().trim();
+        if (criterio.isEmpty()) {
+            mostrarTodosClientes();
+            return;
+        }
+
+        if (clientes == null) {
+            clientes = new ConexionDB();
+        }
+        try {
+            ObservableList<Cliente> resultados =
+                    FXCollections.observableArrayList(clientes.buscarClientes(criterio));
+            tblListaDeClientes.setItems(resultados);
+            limpiarCliente();
+            if (resultados.isEmpty()) {
+                mostrarAlerta("No se encontraron clientes con ese ID o nombre.",
+                        "Sin resultados", Alert.AlertType.INFORMATION);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            mostrarAlerta("Error al buscar clientes: " + e.getMessage(),
+                    "Error SQL", Alert.AlertType.ERROR);
+        }
+    }
+
+
+    @FXML
+    private void nuevoCliente() {
+        limpiarCliente();
+        textFieldNombreCliente.requestFocus();
+    }
+
+
+    @FXML
+    private void guardarCliente() {
+        String nombre = textFieldNombreCliente.getText().trim();
+        String telefono = textFieldTelefonoCliente.getText().trim();
+
+        if (nombre.isEmpty()) {
+            mostrarAlerta("Debe ingresar el nombre del cliente.",
+                    "Dato requerido", Alert.AlertType.WARNING);
+            textFieldNombreCliente.requestFocus();
+            return;
+        }
+        if (telefono.isEmpty()) {
+            mostrarAlerta("Debe ingresar el telefono del cliente.",
+                    "Dato requerido", Alert.AlertType.WARNING);
+            textFieldTelefonoCliente.requestFocus();
+            return;
+        }
+        if (nombre.length() > 120 || telefono.length() > 30) {
+            mostrarAlerta("El nombre admite hasta 120 caracteres y el telefono hasta 30.",
+                    "Texto demasiado largo", Alert.AlertType.WARNING);
+            return;
+        }
+
+        if (clientes == null) {
+            clientes = new ConexionDB();
+        }
+        try {
+            int filasModificadas;
+            if (clienteSeleccionado == null) {
+                filasModificadas = clientes.insertarCliente(new Cliente(0, nombre, telefono));
+            } else {
+                filasModificadas = clientes.actualizarCliente(
+                        new Cliente(clienteSeleccionado.getId(), nombre, telefono));
+            }
+
+            if (filasModificadas > 0) {
+                cargarTblClientes();
+                limpiarCliente();
+                textFieldBuscarIdoNombreCliente.clear();
+                mostrarAlerta("Cliente guardado correctamente.",
+                        "Operacion exitosa", Alert.AlertType.INFORMATION);
+            } else {
+                mostrarAlerta("No se guardaron cambios. Compruebe si el registro sigue existiendo "
+                                + "o si ya tiene los mismos datos.",
+                        "Sin cambios", Alert.AlertType.INFORMATION);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            mostrarAlerta("Error al guardar el cliente: " + e.getMessage(),
+                    "Error SQL", Alert.AlertType.ERROR);
+        }
+    }
+
+    @FXML
+    private void mostrarTodosClientes() {
+        textFieldBuscarIdoNombreCliente.clear();
+        limpiarCliente();
+        cargarTblClientes();
+    }
+
+    @FXML
+    private void limpiarCliente() {
+        clienteSeleccionado = null;
+        tblListaDeClientes.getSelectionModel().clearSelection();
+        textFieldIdCliente.clear();
+        textFieldNombreCliente.clear();
+        textFieldTelefonoCliente.clear();
+    }
+
+    private void seleccionarCliente() {
+        clienteSeleccionado = tblListaDeClientes.getSelectionModel().getSelectedItem();
+        if (clienteSeleccionado == null) {
+            textFieldIdCliente.clear();
+            textFieldNombreCliente.clear();
+            textFieldTelefonoCliente.clear();
+            return;
+        }
+
+        textFieldIdCliente.setText(String.valueOf(clienteSeleccionado.getId()));
+        textFieldNombreCliente.setText(
+                clienteSeleccionado.getNombre() == null ? "" : clienteSeleccionado.getNombre());
+        textFieldTelefonoCliente.setText(
+                clienteSeleccionado.getTelefono() == null ? "" : clienteSeleccionado.getTelefono());
+    }
+
+    // PESTAÑA 3: MASCOTAS
+
+    private void cargarTblMascotas() {
+    }
+
+    private void cargarCombosMascotas() {
+    }
+
+    private void buscarMascota() {
+    }
+
+    private void nuevaMascota() {
+    }
+
+    private void guardarMascota() {
+    }
+
+    private void mostrarTodasMascotas() {
+    }
+
+    private void seleccionarMascota() {
+    }
+
+    // PESTAÑA 4: AGENDA DE CITAS
+
+    private void cargarTblCitas() {
+    }
+
+    private void cargarCombosCitas() {
+    }
+
+    private void nuevaCita() {
+    }
+
+    private void guardarCita() {
+    }
+
+    private void consultarCitas() {
+    }
+
+    private void seleccionarCitaAgendada() {
+    }
+
+    // PESTAÑA 5: EXPEDIENTE CLINICO
+
+    private void cargarTblHistorialAtenciones() {
+    }
+
+    private void cargarCombosExpediente() {
+    }
+
+    private void buscarExpediente() {
+    }
+
+    private void cargarDetalleHistorialAtenciones() {
+    }
+
+    private void guardarConsulta() {
+    }
+
+    private void guardarSeguimiento() {
+    }
+
+    private void guardarVacunas() {
+    }
+
+    // PESTAÑA 6: PAGOS
+
+    private void cargarTblPagos() {
+    }
+
+    private void cargarCombosPagos() {
+    }
+
+    private void registrarPago() {
+    }
+
+    private void limpiarPago() {
+    }
+
+    private void consultarPagos() {
+    }
+
+    private void seleccionarPago() {
+    }
+
+    private void actualizarTotalPagos() {
+    }
+
+    // METODOS GENERALES
+
+    private void cargarTodosDatos() {
+        cargarTblClientes();
+        // Las otras pestanas se cargaran al implementar sus metodos.
+    }
+
+    private void mostrarAlerta(String mensaje, String titulo,
+                               Alert.AlertType tipo) {
+        Alert alerta = new Alert(tipo);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        if (tblListaDeClientes.getScene() != null) {
+            Window ventana = tblListaDeClientes.getScene().getWindow();
+            if (ventana != null) {
+                alerta.initOwner(ventana);
+            }
+        }
+        alerta.showAndWait();
     }
 
 }

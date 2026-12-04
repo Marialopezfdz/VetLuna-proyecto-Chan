@@ -42,11 +42,11 @@ public class LoginController {
             usuarioTextfield.requestFocus();
             return;
         }
-        if (password.isEmpty()) {
-            mostrarAlerta("Datos incompletos", "Error", Alert.AlertType.ERROR);
-            passwordTextfield.requestFocus();
-            return;
-        }
+//        if (password.isEmpty()) {
+//            mostrarAlerta("Datos incompletos", "Error", Alert.AlertType.ERROR);
+//            passwordTextfield.requestFocus();
+//            return;
+//        }
 
         ConexionDB.configurar("jdbc:mysql://localhost:3306/VeterinariaLuna", usuario, password);
 
