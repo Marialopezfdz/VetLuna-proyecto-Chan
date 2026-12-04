@@ -81,6 +81,65 @@ public class VeterinariaController {
     @FXML
     private Button bttnBuscarCliente;
 
+    //Mascotas
+
+    @FXML
+    private Button btnBuscarMascota;
+
+    @FXML
+    private Button btnGuardarCambiosMascota;
+
+
+
+    @FXML
+    private Button btnMostrarTodoMascota;
+
+    @FXML
+    private Button btnNuevaMascota;
+
+
+    @FXML
+    private ComboBox<?> cmbEspecieMascota;
+
+    @FXML
+    private ComboBox<?> cmdPropietarioMascota;
+
+    @FXML
+    private TableColumn<?, ?> colEspecieListaMascotas;
+
+
+    @FXML
+    private TableColumn<?, ?> colIdListaMascota;
+
+
+    @FXML
+    private TableColumn<?, ?> colNombreListaMascotas;
+
+    @FXML
+    private TableColumn<?, ?> colPropietarioListaMascotas;
+
+
+    @FXML
+    private TableView<?> tblListaMascotas;
+
+
+    @FXML
+    private TextField textFieldMascotasId;
+
+    @FXML
+    private TextField textFieldMascotasNombre;
+
+    @FXML
+    private TextField txtBuscarIdNombreMascota;
+
+    @FXML
+    private TextField txtEdadMascota;
+
+    @FXML
+    private TextField txtPesoMascota;
+
+    @FXML
+    private TextField txtrazaMascota;
     @FXML
     void initialize() {
         assert ColServicio != null : "fx:id=\"ColServicio\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
@@ -101,6 +160,25 @@ public class VeterinariaController {
         assert textFieldIdCliente != null : "fx:id=\"textFieldIdCliente\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
         assert textFieldNombreCliente != null : "fx:id=\"textFieldNombreCliente\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
         assert textFieldTelefonoCliente != null : "fx:id=\"textFieldTelefonoCliente\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+
+        assert btnBuscarMascota != null : "fx:id=\"btnBuscarMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert btnGuardarCambiosMascota != null : "fx:id=\"btnGuardarCambiosMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert btnMostrarTodoMascota != null : "fx:id=\"btnMostrarTodoMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert btnNuevaMascota != null : "fx:id=\"btnNuevaMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert cmbEspecieMascota != null : "fx:id=\"cmbEspecieMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert cmdPropietarioMascota != null : "fx:id=\"cmdPropietarioMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert colEspecieListaMascotas != null : "fx:id=\"colEspecieListaMascotas\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert colIdListaMascota != null : "fx:id=\"colIdListaMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert colNombreListaMascotas != null : "fx:id=\"colNombreListaMascotas\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert colPropietarioListaMascotas != null : "fx:id=\"colPropietarioListaMascotas\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert tblListaMascotas != null : "fx:id=\"tblListaMascotas\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert textFieldMascotasId != null : "fx:id=\"textFieldMascotasId\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert textFieldMascotasNombre != null : "fx:id=\"textFieldMascotasNombre\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert txtBuscarIdNombreMascota != null : "fx:id=\"txtBuscarIdNombreMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert txtEdadMascota != null : "fx:id=\"txtEdadMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert txtPesoMascota != null : "fx:id=\"txtPesoMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+        assert txtrazaMascota != null : "fx:id=\"txtrazaMascota\" was not injected: check your FXML file 'VeterinariaApplication-view.fxml'.";
+
 
     }
 
