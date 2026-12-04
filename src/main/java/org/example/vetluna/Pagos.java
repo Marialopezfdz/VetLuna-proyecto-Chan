@@ -8,7 +8,7 @@ public class Pagos {
     private Double monto;
     private String metodoPago;
     private String concepto;
-    private String idCliente;
+    private int idCliente;
     private int idCita;
 
     public int getId() {
@@ -51,11 +51,11 @@ public class Pagos {
         this.concepto = concepto;
     }
 
-    public String getIdCliente() {
+    public int getIdCliente() {
         return idCliente;
     }
 
-    public void setIdCliente(String idCliente) {
+    public void setIdCliente(int SidCliente) {
         this.idCliente = idCliente;
     }
 
@@ -67,7 +67,7 @@ public class Pagos {
         this.idCita = idCita;
     }
 
-    public Pagos(int id, Date fecha, Double monto, String metodoPago, String concepto, String idCliente, int idCita) {
+    public Pagos(int id, Date fecha, Double monto, String metodoPago, String concepto, int idCliente, int idCita) {
         this.id = id;
         this.fecha = fecha;
         this.monto = monto;
