@@ -100,6 +100,8 @@ public class VeterinariaController {
     private TextField txtrazaMascota;
     @FXML
     private TextField txtPesoMascota;
+    @FXML
+    private Button btnEliminarMascota;
 
     //Agendar cita
 
@@ -346,9 +348,11 @@ public class VeterinariaController {
 
         btnEliminarCliente.setOnAction(event -> eliminarCliente());
 
+
         cargarTodosDatos();
 
     }
+
 
     // PESTAÑA 1: PANEL PRINCIPAL
 
