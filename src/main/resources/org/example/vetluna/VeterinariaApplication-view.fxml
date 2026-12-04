@@ -268,19 +268,19 @@
                         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="322.0" prefWidth="240.0">
                            <children>
                               <Label layoutX="5.0" layoutY="17.0" text="Propietario" />
-                              <Button layoutX="17.0" layoutY="282.0" mnemonicParsing="false" text="Limpiar" />
-                              <Button layoutX="111.0" layoutY="282.0" mnemonicParsing="false" text="Registrar pago" />
+                              <Button fx:id="btnLimpiarPago" layoutX="17.0" layoutY="282.0" mnemonicParsing="false" text="Limpiar" />
+                              <Button fx:id="btnrRegistratPago" layoutX="111.0" layoutY="282.0" mnemonicParsing="false" text="Registrar pago" />
                               <Label layoutX="24.0" layoutY="54.0" text="Cita" />
                               <Label layoutX="19.0" layoutY="98.0" text="Fecha" />
-                              <ComboBox layoutX="69.0" layoutY="12.0" prefHeight="26.0" prefWidth="138.0" />
-                              <ComboBox layoutX="69.0" layoutY="50.0" prefHeight="26.0" prefWidth="138.0" />
-                              <DatePicker layoutX="70.0" layoutY="94.0" prefHeight="26.0" prefWidth="136.0" />
+                              <ComboBox fx:id="cmbPropietarioRegistarPago" layoutX="69.0" layoutY="12.0" prefHeight="26.0" prefWidth="138.0" />
+                              <ComboBox fx:id="cmbCitasPagos" layoutX="69.0" layoutY="50.0" prefHeight="26.0" prefWidth="138.0" />
+                              <DatePicker fx:id="dptFechaPago" layoutX="70.0" layoutY="94.0" prefHeight="26.0" prefWidth="136.0" />
                               <Label layoutX="9.0" layoutY="129.0" text="Concepto" />
-                              <TextField layoutX="9.0" layoutY="147.0" prefHeight="42.0" prefWidth="202.0" />
+                              <TextField fx:id="txtConceptoPago" layoutX="9.0" layoutY="147.0" prefHeight="42.0" prefWidth="202.0" />
                               <Label layoutX="16.0" layoutY="207.0" text="Monto" />
-                              <TextField layoutX="65.0" layoutY="203.0" prefHeight="26.0" prefWidth="145.0" />
+                              <TextField fx:id="txtMontoPago" layoutX="65.0" layoutY="203.0" prefHeight="26.0" prefWidth="145.0" />
                               <Label layoutX="11.0" layoutY="245.0" text="Metodo de pago" />
-                              <ComboBox layoutX="105.0" layoutY="240.0" prefHeight="26.0" prefWidth="105.0" />
+                              <ComboBox fx:id="cmbMetodoPago" layoutX="105.0" layoutY="240.0" prefHeight="26.0" prefWidth="105.0" />
                            </children>
                         </AnchorPane>
                      </content>
@@ -288,25 +288,25 @@
                   <VBox layoutX="247.0" layoutY="61.0" prefHeight="266.0" prefWidth="462.0">
                      <children>
                         <Label />
-                        <TableView prefHeight="246.0" prefWidth="462.0">
+                        <TableView fx:id="tblPagosPorPeriodo" prefHeight="246.0" prefWidth="462.0">
                            <columns>
-                              <TableColumn prefWidth="69.60003662109375" text="Fecha" />
-                              <TableColumn prefWidth="112.0" text="Propietario" />
-                              <TableColumn prefWidth="116.80001831054688" text="Concepto" />
-                              <TableColumn prefWidth="64.7999267578125" text="Monto" />
-                              <TableColumn prefWidth="96.0" text="Metodo" />
+                              <TableColumn fx:id="colFechaPagosPeriodo" prefWidth="69.60003662109375" text="Fecha" />
+                              <TableColumn fx:id="colPropietarioPagosPeriodo" prefWidth="112.0" text="Propietario" />
+                              <TableColumn fx:id="colConceptoPagosPeriodo" prefWidth="116.80001831054688" text="Concepto" />
+                              <TableColumn fx:id="colMontoPagosPeriodo" prefWidth="64.7999267578125" text="Monto" />
+                              <TableColumn fx:id="colMetodoPagosPeriodo" prefWidth="96.0" text="Metodo" />
                            </columns>
                         </TableView>
                      </children>
                   </VBox>
-                  <Label layoutX="275.0" layoutY="328.0" prefHeight="18.0" prefWidth="119.0" text="Total del periodo:" />
+                  <Label fx:id="lblTotalPeriodo" layoutX="275.0" layoutY="328.0" prefHeight="18.0" prefWidth="119.0" text="Total del periodo:" />
                   <Label layoutX="261.0" layoutY="14.0" text="Desde" />
-                  <DatePicker layoutX="306.0" layoutY="10.0" />
-                  <DatePicker layoutX="543.0" layoutY="10.0" />
+                  <DatePicker fx:id="dptDesdePago" layoutX="306.0" layoutY="10.0" />
+                  <DatePicker fx:id="dptHastaPago" layoutX="543.0" layoutY="10.0" />
                   <Label layoutX="507.0" layoutY="14.0" text="Hasta" />
                   <Label layoutX="261.0" layoutY="53.0" text="Propietario" />
-                  <ComboBox layoutX="335.0" layoutY="49.0" prefWidth="150.0" />
-                  <Button layoutX="613.0" layoutY="49.0" mnemonicParsing="false" text="Consultar" />
+                  <ComboBox fx:id="cmbPropietariosPagos" layoutX="335.0" layoutY="49.0" prefWidth="150.0" />
+                  <Button fx:id="btnConsultarPago" layoutX="613.0" layoutY="49.0" mnemonicParsing="false" text="Consultar" />
                </children>
             </AnchorPane>
         </content>
