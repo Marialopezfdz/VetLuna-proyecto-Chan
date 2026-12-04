@@ -61,6 +61,8 @@ public class VeterinariaController {
     private Button btnNuevoCliente;
     @FXML
     private Button bttnBuscarCliente;
+    @FXML
+    private Button btnEliminarCliente;
 
     //Mascotas
 
@@ -342,6 +344,8 @@ public class VeterinariaController {
 
         textFieldBuscarIdoNombreCliente.setOnAction(event -> buscarCliente());
 
+        btnEliminarCliente.setOnAction(event -> eliminarCliente());
+
         cargarTodosDatos();
 
     }
@@ -371,10 +375,12 @@ public class VeterinariaController {
         }
     }
 
+
     @FXML
     private void buscarCliente() {
-        String criterio = textFieldBuscarIdoNombreCliente.getText().trim();
-        if (criterio.isEmpty()) {
+        String busqueda = textFieldBuscarIdoNombreCliente.getText().trim();
+
+        if (busqueda.isEmpty()) {
             mostrarTodosClientes();
             return;
         }
@@ -382,21 +388,27 @@ public class VeterinariaController {
         if (clientes == null) {
             clientes = new ConexionDB();
         }
+
         try {
             ObservableList<Cliente> resultados =
-                    FXCollections.observableArrayList(clientes.buscarClientes(criterio));
-            tblListaDeClientes.setItems(resultados);
-            limpiarCliente();
+                    FXCollections.observableArrayList(clientes.buscarClientes(busqueda));
+
             if (resultados.isEmpty()) {
                 mostrarAlerta("No se encontraron clientes con ese ID o nombre.",
                         "Sin resultados", Alert.AlertType.INFORMATION);
+                return;
             }
+
+            tblListaDeClientes.setItems(resultados);
+            limpiarCliente();
+
         } catch (SQLException e) {
             e.printStackTrace();
             mostrarAlerta("Error al buscar clientes: " + e.getMessage(),
                     "Error SQL", Alert.AlertType.ERROR);
         }
     }
+
 
 
     @FXML
@@ -464,6 +476,57 @@ public class VeterinariaController {
         textFieldBuscarIdoNombreCliente.clear();
         limpiarCliente();
         cargarTblClientes();
+    }
+    private void eliminarCliente() {
+        Cliente seleccionado = clienteSeleccionado;
+        if (seleccionado == null) {
+            mostrarAlerta("Primero selecciona un cliente de la tabla.",
+                    "Selecciona un cliente", Alert.AlertType.WARNING);
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminacion");
+        confirmacion.setHeaderText("Eliminar al cliente: " + seleccionado.getNombre());
+        confirmacion.setContentText("ID: " + seleccionado.getId()
+                + "\nEsta accion no se puede deshacer.");
+        if (tblListaDeClientes.getScene() != null) {
+            Window ventana = tblListaDeClientes.getScene().getWindow();
+            if (ventana != null) {
+                confirmacion.initOwner(ventana);
+            }
+        }
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
+            return;
+        }
+
+        if (clientes == null) {
+            clientes = new ConexionDB();
+        }
+
+        try {
+            int filasEliminadas = clientes.eliminarCliente(seleccionado.getId());
+            mostrarTodosClientes();
+
+            if (filasEliminadas > 0) {
+                mostrarAlerta("Cliente eliminado correctamente.",
+                        "Eliminacion exitosa", Alert.AlertType.INFORMATION);
+            } else {
+                mostrarAlerta("El cliente ya no existe en la base de datos.",
+                        "No se encontro el cliente", Alert.AlertType.INFORMATION);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            if ("23000".equals(e.getSQLState())) {
+                mostrarAlerta("No se puede eliminar al cliente porque tiene "
+                                + "mascotas, pagos u otros registros relacionados.",
+                        "Cliente con registros relacionados", Alert.AlertType.WARNING);
+            } else {
+                mostrarAlerta("Error al eliminar el cliente: " + e.getMessage(),
+                        "Error SQL", Alert.AlertType.ERROR);
+            }
+        }
     }
 
     @FXML
@@ -584,7 +647,6 @@ public class VeterinariaController {
 
     private void cargarTodosDatos() {
         cargarTblClientes();
-        // Las otras pestanas se cargaran al implementar sus metodos.
     }
 
     private void mostrarAlerta(String mensaje, String titulo,

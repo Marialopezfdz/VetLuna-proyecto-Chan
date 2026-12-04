@@ -54,13 +54,14 @@
                       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="250.0" prefWidth="215.0">
                            <children>
                               <Label layoutX="22.0" layoutY="30.0" text="ID" />
-                              <Button fx:id="btnNuevoCliente" layoutX="16.0" layoutY="199.0" mnemonicParsing="false" text="Nuevo" />
-                              <Button fx:id="btnGuardarCambiosNuevoCliente" layoutX="82.0" layoutY="199.0" mnemonicParsing="false" text="Guardar cambios" />
+                              <Button fx:id="btnNuevoCliente" layoutX="29.0" layoutY="201.0" mnemonicParsing="false" text="Nuevo" />
+                              <Button fx:id="btnGuardarCambiosNuevoCliente" layoutX="50.0" layoutY="167.0" mnemonicParsing="false" text="Guardar cambios" />
                               <Label layoutX="6.0" layoutY="63.0" text="Nombre" />
                               <TextField fx:id="textFieldIdCliente" editable="false" layoutX="54.0" layoutY="26.0" />
                               <TextField fx:id="textFieldNombreCliente" layoutX="55.0" layoutY="59.0" />
                               <TextField fx:id="textFieldTelefonoCliente" layoutX="56.0" layoutY="95.0" />
                               <Label layoutX="5.0" layoutY="99.0" text="Telefono" />
+                              <Button fx:id="btnEliminarCliente" layoutX="136.0" layoutY="201.0" mnemonicParsing="false" text="Eliminar" />
                            </children>
                         </AnchorPane>
                     </content>

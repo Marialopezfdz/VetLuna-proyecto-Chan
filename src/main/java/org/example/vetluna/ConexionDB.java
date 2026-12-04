@@ -123,8 +123,97 @@ public class ConexionDB {
             ps.setInt(3, cliente.getId());
             return ps.executeUpdate();
         }
+
     }
 
+    private boolean tieneRegistrosRelacionados(Connection conn, int idCliente)
+            throws SQLException {
+        DatabaseMetaData metadatos = conn.getMetaData();
+        ArrayList<String[]> referencias = new ArrayList<>();
+
+        try (ResultSet columnas = metadatos.getColumns(
+                conn.getCatalog(), null, "%", "id_cliente")) {
+            while (columnas.next()) {
+                String tabla = columnas.getString("TABLE_NAME");
+                String columna = columnas.getString("COLUMN_NAME");
+                if (tabla != null && columna != null
+                        && "id_cliente".equalsIgnoreCase(columna)
+                        && !"clientes".equalsIgnoreCase(tabla)) {
+                    referencias.add(new String[]{tabla, columna});
+                }
+            }
+        }
+
+        try (ResultSet clavesForaneas = metadatos.getExportedKeys(
+                conn.getCatalog(), null, "clientes")) {
+            while (clavesForaneas.next()) {
+                referencias.add(new String[]{
+                        clavesForaneas.getString("FKTABLE_NAME"),
+                        clavesForaneas.getString("FKCOLUMN_NAME")});
+            }
+        }
+
+        for (String[] referencia : referencias) {
+            String tabla = "`" + referencia[0].replace("`", "``") + "`";
+            String columna = "`" + referencia[1].replace("`", "``") + "`";
+            String sql = "SELECT 1 FROM " + tabla + " WHERE " + columna
+                    + " = ? LIMIT 1";
+
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setInt(1, idCliente);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public int eliminarCliente(int idCliente) throws SQLException {
+        String verificar = "SELECT id_cliente FROM clientes "
+                + "WHERE id_cliente = ? FOR UPDATE";
+        String eliminar = "DELETE FROM clientes WHERE id_cliente = ?";
+
+        try (Connection conn = abrirConexionClientes()) {
+            boolean autoCommitOriginal = conn.getAutoCommit();
+            conn.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = conn.prepareStatement(verificar)) {
+                    ps.setInt(1, idCliente);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (!rs.next()) {
+                            conn.rollback();
+                            return 0;
+                        }
+                    }
+                }
+
+                if (tieneRegistrosRelacionados(conn, idCliente)) {
+                    throw new SQLIntegrityConstraintViolationException(
+                            "El cliente tiene registros relacionados.", "23000");
+                }
+
+                int filasEliminadas;
+                try (PreparedStatement ps = conn.prepareStatement(eliminar)) {
+                    ps.setInt(1, idCliente);
+                    filasEliminadas = ps.executeUpdate();
+                }
+                conn.commit();
+                return filasEliminadas;
+            } catch (SQLException e) {
+                try {
+                    conn.rollback();
+                } catch (SQLException errorRollback) {
+                    e.addSuppressed(errorRollback);
+                }
+                throw e;
+            } finally {
+                conn.setAutoCommit(autoCommitOriginal);
+            }
+        }
+    }
     // PESTAÑA 3: MASCOTAS
 
     public ArrayList<Mascota> getMascotas() throws SQLException {
