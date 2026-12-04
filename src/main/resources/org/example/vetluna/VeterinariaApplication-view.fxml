@@ -135,21 +135,21 @@
                         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="332.0" prefWidth="221.0">
                            <children>
                               <Label layoutX="6.0" layoutY="17.0" text="Mascota" />
-                              <Button layoutX="27.0" layoutY="285.0" mnemonicParsing="false" text="Nueva cita" />
-                              <Button layoutX="121.0" layoutY="285.0" mnemonicParsing="false" text="Guardar cita" />
+                              <Button fx:id="btnNuevaCitaAgendarCita" layoutX="27.0" layoutY="285.0" mnemonicParsing="false" text="Nueva cita" />
+                              <Button fx:id="btnGuardarCitaAagendarCita" layoutX="121.0" layoutY="285.0" mnemonicParsing="false" text="Guardar cita" />
                               <Label layoutX="6.0" layoutY="50.0" text="Medico" />
                               <Label layoutX="8.0" layoutY="86.0" text="Fecha" />
                               <Label layoutX="7.0" layoutY="119.0" text="Servicio" />
                               <Label layoutX="9.0" layoutY="154.0" text="Estado" />
                               <Label layoutX="4.0" layoutY="193.0" text="Motivo" />
-                              <ComboBox layoutX="56.0" layoutY="13.0" prefWidth="150.0" />
-                              <ComboBox layoutX="56.0" layoutY="46.0" prefWidth="150.0" />
-                              <DatePicker layoutX="45.0" layoutY="81.0" prefHeight="26.0" prefWidth="74.0" />
-                              <ComboBox layoutX="57.0" layoutY="115.0" prefWidth="150.0" />
-                              <ComboBox layoutX="56.0" layoutY="150.0" prefWidth="150.0" />
-                              <TextField layoutX="50.0" layoutY="184.0" prefHeight="65.0" prefWidth="161.0" />
+                              <ComboBox fx:id="cmdMascotaAgendarCita" layoutX="56.0" layoutY="13.0" prefWidth="150.0" />
+                              <ComboBox fx:id="cmdMedicoAgendarCita" layoutX="56.0" layoutY="46.0" prefWidth="150.0" />
+                              <DatePicker fx:id="drpFechaAgendarCita" layoutX="45.0" layoutY="81.0" prefHeight="26.0" prefWidth="74.0" />
+                              <ComboBox fx:id="cmbServicioAgendarCita" layoutX="57.0" layoutY="115.0" prefWidth="150.0" />
+                              <ComboBox fx:id="cmbEstadoAgendarCita" layoutX="56.0" layoutY="150.0" prefWidth="150.0" />
+                              <TextField fx:id="txtMotivoAgendarCita" layoutX="50.0" layoutY="193.0" prefHeight="65.0" prefWidth="161.0" />
                               <Label layoutX="131.0" layoutY="86.0" text="Hora" />
-                              <ComboBox layoutX="162.0" layoutY="81.0" prefHeight="26.0" prefWidth="46.0" />
+                              <ComboBox fx:id="cmbHoraAgendarCita" layoutX="162.0" layoutY="81.0" prefHeight="26.0" prefWidth="46.0" />
                            </children>
                         </AnchorPane>
                      </content>
@@ -157,20 +157,20 @@
                   <VBox layoutX="293.0" layoutY="99.0" prefHeight="218.0" prefWidth="378.0">
                      <children>
                         <Label text="Proximas citas" />
-                        <TableView prefHeight="232.0" prefWidth="448.0">
+                        <TableView fx:id="tblListadeProximasCitasAgendrCitas" prefHeight="232.0" prefWidth="448.0">
                            <columns>
-                              <TableColumn prefWidth="52.80000305175781" text="Hora" />
-                              <TableColumn prefWidth="59.199981689453125" text="Mascota" />
-                              <TableColumn prefWidth="72.79998779296875" text="Servicio" />
-                              <TableColumn prefWidth="114.40005493164062" text="Medico" />
-                              <TableColumn prefWidth="71.20004272460938" text="Estado" />
+                              <TableColumn fx:id="colHoraAgendarCita" prefWidth="52.80000305175781" text="Hora" />
+                              <TableColumn fx:id="colMascotaAgendarCita" prefWidth="59.199981689453125" text="Mascota" />
+                              <TableColumn fx:id="colServicioAgendarCita" prefWidth="72.79998779296875" text="Servicio" />
+                              <TableColumn fx:id="colMedicoAgendarCita" prefWidth="114.40005493164062" text="Medico" />
+                              <TableColumn fx:id="colEstadoAgendarCita" prefWidth="71.20004272460938" text="Estado" />
                            </columns>
                         </TableView>
                      </children>
                   </VBox>
-                  <Button layoutX="527.0" layoutY="59.0" mnemonicParsing="false" text="Consultar" />
+                  <Button fx:id="btnConsultarCitasAgendarCita" layoutX="527.0" layoutY="59.0" mnemonicParsing="false" text="Consultar" />
                   <Label layoutX="338.0" layoutY="62.0" text="Fecha" />
-                  <DatePicker layoutX="382.0" layoutY="58.0" prefHeight="26.0" prefWidth="123.0" />
+                  <DatePicker fx:id="dtpFechaConsultarAgendarCita" layoutX="382.0" layoutY="58.0" prefHeight="26.0" prefWidth="123.0" />
                </children>
             </AnchorPane>
         </content>
@@ -179,24 +179,24 @@
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="371.0" prefWidth="731.0">
                <children>
-                  <TableView layoutX="14.0" layoutY="86.0" prefHeight="190.0" prefWidth="226.0">
+                  <TableView fx:id="tblHistorialAtenciones" layoutX="14.0" layoutY="86.0" prefHeight="190.0" prefWidth="226.0">
                     <columns>
-                      <TableColumn prefWidth="75.0" text="Fecha" />
-                      <TableColumn prefWidth="75.0" text="Servicio" />
-                        <TableColumn prefWidth="75.0" text="Medico" />
+                      <TableColumn fx:id="colFechaHistorialAtenciones" prefWidth="75.0" text="Fecha" />
+                      <TableColumn fx:id="colServicioHistorialAtenciones" prefWidth="75.0" text="Servicio" />
+                        <TableColumn fx:id="colMedicoHistorialAtenciones" prefWidth="75.0" text="Medico" />
                     </columns>
                   </TableView>
                   <Label layoutX="23.0" layoutY="67.0" text="Historial de atenciones" />
                   <Label layoutX="23.0" layoutY="30.0" text="Cliente (ID o nombre)" />
-                  <TextField layoutX="144.0" layoutY="26.0" />
-                  <Button layoutX="303.0" layoutY="26.0" mnemonicParsing="false" text="Buscar" />
+                  <TextField fx:id="txtClienteIdoNombreExpedienteBusqueda" layoutX="144.0" layoutY="26.0" />
+                  <Button fx:id="btnBuscarExpediente" layoutX="303.0" layoutY="26.0" mnemonicParsing="false" text="Buscar" />
                   <Label layoutX="402.0" layoutY="30.0" text="Mascota" />
-                  <ComboBox layoutX="456.0" layoutY="26.0" prefWidth="150.0" />
+                  <ComboBox fx:id="cmbMascotaExpediente" layoutX="456.0" layoutY="26.0" prefWidth="150.0" />
                   <Label layoutX="255.0" layoutY="65.0" text="Cita" />
-                  <ComboBox layoutX="283.0" layoutY="61.0" prefHeight="26.0" prefWidth="92.0" />
+                  <ComboBox fx:id="cmbCitaExpedienteMedico" layoutX="283.0" layoutY="61.0" prefHeight="26.0" prefWidth="92.0" />
                   <Label layoutX="382.0" layoutY="65.0" text="Medico" />
-                  <ComboBox layoutX="429.0" layoutY="61.0" prefHeight="26.0" prefWidth="108.0" />
-                  <DatePicker layoutX="583.0" layoutY="62.0" prefHeight="14.0" prefWidth="82.0" />
+                  <ComboBox fx:id="cmbMedicoExpediente" layoutX="429.0" layoutY="61.0" prefHeight="26.0" prefWidth="108.0" />
+                  <DatePicker fx:id="txtFechaExpedienteMedico" layoutX="583.0" layoutY="62.0" prefHeight="14.0" prefWidth="82.0" />
                   <Label layoutX="545.0" layoutY="67.0" text="Fecha" />
                   <TabPane layoutX="255.0" layoutY="96.0" prefHeight="254.0" prefWidth="456.0" tabClosingPolicy="UNAVAILABLE">
                     <tabs>
@@ -205,13 +205,14 @@
                             <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="192.0" prefWidth="456.0">
                                  <children>
                                     <Label layoutX="14.0" layoutY="14.0" text="Motivo" />
-                                    <TextField layoutX="64.0" layoutY="10.0" />
-                                    <TextField layoutX="15.0" layoutY="68.0" prefHeight="107.0" prefWidth="136.0" />
-                                    <TextField layoutX="159.0" layoutY="68.0" prefHeight="108.0" prefWidth="142.0" />
-                                    <TextField layoutX="310.0" layoutY="66.0" prefHeight="110.0" prefWidth="139.0" />
+                                    <TextField fx:id="txtConsultaMotivo" layoutX="64.0" layoutY="10.0" />
+                                    <TextField fx:id="txtConsultaDiagnostico" layoutX="15.0" layoutY="68.0" prefHeight="107.0" prefWidth="136.0" />
+                                    <TextField fx:id="txtConsultaTratamiento" layoutX="159.0" layoutY="68.0" prefHeight="108.0" prefWidth="142.0" />
+                                    <TextField fx:id="txtConsultaObervaciones" layoutX="310.0" layoutY="66.0" prefHeight="110.0" prefWidth="139.0" />
                                     <Label layoutX="20.0" layoutY="41.0" text="Diagnostico" />
                                     <Label layoutX="159.0" layoutY="41.0" text="Tratamiento" />
                                     <Label layoutX="326.0" layoutY="41.0" text="Observaciones" />
+                                    <Button fx:id="btnGuardarConsultaExpediente" layoutX="326.0" layoutY="186.0" mnemonicParsing="false" text="Guardar consulta" />
                                  </children>
                               </AnchorPane>
                           </content>
@@ -221,13 +222,14 @@
                           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                                  <children>
                                     <Label layoutX="19.0" layoutY="18.0" text="Motivo" />
-                                    <TextField layoutX="68.0" layoutY="14.0" />
-                                    <TextField layoutX="14.0" layoutY="71.0" prefHeight="107.0" prefWidth="136.0" />
-                                    <TextField layoutX="157.0" layoutY="71.0" prefHeight="108.0" prefWidth="142.0" />
-                                    <TextField layoutX="312.0" layoutY="70.0" prefHeight="110.0" prefWidth="139.0" />
+                                    <TextField fx:id="txtSeguimientoMotivo" layoutX="68.0" layoutY="14.0" />
+                                    <TextField fx:id="txtSeguimientoDiagnostico" layoutX="14.0" layoutY="71.0" prefHeight="107.0" prefWidth="136.0" />
+                                    <TextField fx:id="txtSeguimientoTratamiento" layoutX="157.0" layoutY="71.0" prefHeight="108.0" prefWidth="142.0" />
+                                    <TextField fx:id="txtObservacionesSeguimiento" layoutX="312.0" layoutY="70.0" prefHeight="110.0" prefWidth="139.0" />
                                     <Label layoutX="19.0" layoutY="45.0" text="Diagnostico" />
                                     <Label layoutX="150.0" layoutY="45.0" text="Tratamiento" />
                                     <Label layoutX="312.0" layoutY="45.0" text="Observaciones" />
+                                    <Button fx:id="btnGuardarSeguimiento" layoutX="336.0" layoutY="186.0" mnemonicParsing="false" text="Guardar consulta" />
                                  </children>
                               </AnchorPane>
                         </content>
@@ -237,14 +239,14 @@
                           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="226.0" prefWidth="456.0">
                                  <children>
                                     <Label layoutX="32.0" layoutY="22.0" text="Motivo" />
-                                    <TextField layoutX="82.0" layoutY="18.0" />
-                                    <TextField layoutX="10.0" layoutY="66.0" prefHeight="107.0" prefWidth="136.0" />
-                                    <TextField layoutX="157.0" layoutY="66.0" prefHeight="108.0" prefWidth="142.0" />
-                                    <TextField layoutX="316.0" layoutY="64.0" prefHeight="110.0" prefWidth="139.0" />
+                                    <TextField fx:id="txtVacunasMotivo" layoutX="82.0" layoutY="18.0" />
+                                    <TextField fx:id="txtVacunasDiagnostico" layoutX="10.0" layoutY="66.0" prefHeight="107.0" prefWidth="136.0" />
+                                    <TextField fx:id="txtVacunasTratamiento" layoutX="157.0" layoutY="66.0" prefHeight="108.0" prefWidth="142.0" />
+                                    <TextField fx:id="txtVacunasObservaciones" layoutX="316.0" layoutY="64.0" prefHeight="110.0" prefWidth="139.0" />
                                     <Label layoutX="19.0" layoutY="46.0" text="Diagnostico" />
                                     <Label layoutX="157.0" layoutY="46.0" text="Tratamiento" />
                                     <Label layoutX="316.0" layoutY="46.0" text="Observaciones" />
-                                    <Button layoutX="332.0" layoutY="186.0" mnemonicParsing="false" text="Guardar consulta" />
+                                    <Button fx:id="btnGuardarVacunas" layoutX="332.0" layoutY="186.0" mnemonicParsing="false" text="Guardar consulta" />
                                  </children>
                               </AnchorPane>
                         </content>
