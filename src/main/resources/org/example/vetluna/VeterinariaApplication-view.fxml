@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
@@ -12,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26">
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="724.0" tabClosingPolicy="UNAVAILABLE" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26">
   <tabs>
     <Tab text="Panel Principal">
       <content>
@@ -44,9 +46,9 @@
       <content>
         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                <children>
-                  <Label layoutX="25.0" layoutY="24.0" text="Buscar cliente" />
-                  <TextField layoutX="108.0" layoutY="20.0" />
-                  <Button layoutX="268.0" layoutY="20.0" mnemonicParsing="false" text="Button" />
+                  <Label layoutX="276.0" layoutY="52.0" text="ID o nombre" />
+                  <TextField layoutX="362.0" layoutY="48.0" />
+                  <Button layoutX="530.0" layoutY="48.0" mnemonicParsing="false" text="Buscar" />
                   <TitledPane animated="false" collapsible="false" layoutX="14.0" layoutY="74.0" text="Datos del cliente">
                     <content>
                       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="250.0" prefWidth="215.0">
@@ -63,10 +65,10 @@
                         </AnchorPane>
                     </content>
                   </TitledPane>
-                  <VBox layoutX="246.0" layoutY="80.0" prefHeight="251.0" prefWidth="347.0">
+                  <VBox layoutX="291.0" layoutY="100.0" prefHeight="251.0" prefWidth="347.0">
                      <children>
-                        <Label text="Proximas citas" />
-                        <TableView prefHeight="215.0" prefWidth="378.0">
+                        <Label text="Lista de clientes" />
+                        <TableView prefHeight="246.0" prefWidth="347.0">
                            <columns>
                               <TableColumn prefWidth="35.19999694824219" text="ID" />
                               <TableColumn prefWidth="183.20001220703125" text="Nombre" />
@@ -75,27 +77,236 @@
                         </TableView>
                      </children>
                   </VBox>
+                  <Button layoutX="607.0" layoutY="48.0" mnemonicParsing="false" text="Mostrar todos" />
                </children></AnchorPane>
       </content>
     </Tab>
       <Tab text="Mascotas">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <TitledPane animated="false" collapsible="false" layoutX="7.0" layoutY="22.0" prefHeight="326.0" prefWidth="222.0" text="Datos de mascotas">
+                     <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="300.0" prefWidth="219.0">
+                           <children>
+                              <Label layoutX="22.0" layoutY="17.0" text="ID" />
+                              <Button layoutX="24.0" layoutY="259.0" mnemonicParsing="false" text="Nuevo" />
+                              <Button layoutX="96.0" layoutY="259.0" mnemonicParsing="false" text="Guardar cambios" />
+                              <Label layoutX="6.0" layoutY="50.0" text="Nombre" />
+                              <TextField editable="false" layoutX="55.0" layoutY="13.0" />
+                              <TextField layoutX="56.0" layoutY="46.0" />
+                              <Label layoutX="8.0" layoutY="86.0" text="Especie" />
+                              <ComboBox layoutX="55.0" layoutY="82.0" prefWidth="150.0" />
+                              <Label layoutX="15.0" layoutY="119.0" text="Raza" />
+                              <TextField layoutX="56.0" layoutY="115.0" />
+                              <Label layoutX="15.0" layoutY="154.0" text="Peso" />
+                              <TextField layoutX="56.0" layoutY="150.0" prefHeight="26.0" prefWidth="37.0" />
+                              <Label layoutX="108.0" layoutY="155.0" text="Edad" />
+                              <TextField layoutX="143.0" layoutY="151.0" prefHeight="26.0" prefWidth="63.0" />
+                              <Label layoutX="4.0" layoutY="193.0" text="Propietario" />
+                              <ComboBox layoutX="68.0" layoutY="189.0" prefHeight="26.0" prefWidth="137.0" />
+                           </children>
+                        </AnchorPane>
+                     </content>
+                  </TitledPane>
+                  <TableView layoutX="301.0" layoutY="126.0" prefHeight="222.0" prefWidth="342.0">
+                     <columns>
+                        <TableColumn prefWidth="35.19999694824219" text="ID" />
+                        <TableColumn prefWidth="85.60000610351562" text="Nombre" />
+                        <TableColumn minWidth="0.0" prefWidth="100.80001831054688" text="Especie" />
+                        <TableColumn prefWidth="139.199951171875" text="Propietario" />
+                     </columns>
+                  </TableView>
+                  <Label layoutX="347.0" layoutY="29.0" text="ID o nombre" />
+                  <TextField layoutX="429.0" layoutY="25.0" />
+                  <Button layoutX="388.0" layoutY="67.0" mnemonicParsing="false" text="Buscar" />
+                  <Button layoutX="455.0" layoutY="67.0" mnemonicParsing="false" text="mostrar todo" />
+                  <Label layoutX="301.0" layoutY="108.0" text="Lista de mascotas" />
+               </children>
+            </AnchorPane>
         </content>
       </Tab>
       <Tab text="Agenda de citas">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="371.0" prefWidth="618.0">
+               <children>
+                  <TitledPane animated="false" collapsible="false" layoutX="13.0" layoutY="12.0" prefHeight="346.0" prefWidth="222.0" text="Datos de la cita">
+                     <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="332.0" prefWidth="221.0">
+                           <children>
+                              <Label layoutX="6.0" layoutY="17.0" text="Mascota" />
+                              <Button layoutX="27.0" layoutY="285.0" mnemonicParsing="false" text="Nueva cita" />
+                              <Button layoutX="121.0" layoutY="285.0" mnemonicParsing="false" text="Guardar cita" />
+                              <Label layoutX="6.0" layoutY="50.0" text="Medico" />
+                              <Label layoutX="8.0" layoutY="86.0" text="Fecha" />
+                              <Label layoutX="7.0" layoutY="119.0" text="Servicio" />
+                              <Label layoutX="9.0" layoutY="154.0" text="Estado" />
+                              <Label layoutX="4.0" layoutY="193.0" text="Motivo" />
+                              <ComboBox layoutX="56.0" layoutY="13.0" prefWidth="150.0" />
+                              <ComboBox layoutX="56.0" layoutY="46.0" prefWidth="150.0" />
+                              <DatePicker layoutX="45.0" layoutY="81.0" prefHeight="26.0" prefWidth="74.0" />
+                              <ComboBox layoutX="57.0" layoutY="115.0" prefWidth="150.0" />
+                              <ComboBox layoutX="56.0" layoutY="150.0" prefWidth="150.0" />
+                              <TextField layoutX="50.0" layoutY="184.0" prefHeight="65.0" prefWidth="161.0" />
+                              <Label layoutX="131.0" layoutY="86.0" text="Hora" />
+                              <ComboBox layoutX="162.0" layoutY="81.0" prefHeight="26.0" prefWidth="46.0" />
+                           </children>
+                        </AnchorPane>
+                     </content>
+                  </TitledPane>
+                  <VBox layoutX="293.0" layoutY="99.0" prefHeight="218.0" prefWidth="378.0">
+                     <children>
+                        <Label text="Proximas citas" />
+                        <TableView prefHeight="232.0" prefWidth="448.0">
+                           <columns>
+                              <TableColumn prefWidth="52.80000305175781" text="Hora" />
+                              <TableColumn prefWidth="59.199981689453125" text="Mascota" />
+                              <TableColumn prefWidth="72.79998779296875" text="Servicio" />
+                              <TableColumn prefWidth="114.40005493164062" text="Medico" />
+                              <TableColumn prefWidth="71.20004272460938" text="Estado" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+                  <Button layoutX="527.0" layoutY="59.0" mnemonicParsing="false" text="Consultar" />
+                  <Label layoutX="338.0" layoutY="62.0" text="Fecha" />
+                  <DatePicker layoutX="382.0" layoutY="58.0" prefHeight="26.0" prefWidth="123.0" />
+               </children>
+            </AnchorPane>
         </content>
       </Tab>
       <Tab text="Expediente clinico">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="371.0" prefWidth="731.0">
+               <children>
+                  <TableView layoutX="14.0" layoutY="86.0" prefHeight="190.0" prefWidth="226.0">
+                    <columns>
+                      <TableColumn prefWidth="75.0" text="Fecha" />
+                      <TableColumn prefWidth="75.0" text="Servicio" />
+                        <TableColumn prefWidth="75.0" text="Medico" />
+                    </columns>
+                  </TableView>
+                  <Label layoutX="23.0" layoutY="67.0" text="Historial de atenciones" />
+                  <Label layoutX="23.0" layoutY="30.0" text="Cliente (ID o nombre)" />
+                  <TextField layoutX="144.0" layoutY="26.0" />
+                  <Button layoutX="303.0" layoutY="26.0" mnemonicParsing="false" text="Buscar" />
+                  <Label layoutX="402.0" layoutY="30.0" text="Mascota" />
+                  <ComboBox layoutX="456.0" layoutY="26.0" prefWidth="150.0" />
+                  <Label layoutX="255.0" layoutY="65.0" text="Cita" />
+                  <ComboBox layoutX="283.0" layoutY="61.0" prefHeight="26.0" prefWidth="92.0" />
+                  <Label layoutX="382.0" layoutY="65.0" text="Medico" />
+                  <ComboBox layoutX="429.0" layoutY="61.0" prefHeight="26.0" prefWidth="108.0" />
+                  <DatePicker layoutX="583.0" layoutY="62.0" prefHeight="14.0" prefWidth="82.0" />
+                  <Label layoutX="545.0" layoutY="67.0" text="Fecha" />
+                  <TabPane layoutX="255.0" layoutY="96.0" prefHeight="254.0" prefWidth="456.0" tabClosingPolicy="UNAVAILABLE">
+                    <tabs>
+                        <Tab text="Consulta y tratamiento">
+                          <content>
+                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="192.0" prefWidth="456.0">
+                                 <children>
+                                    <Label layoutX="14.0" layoutY="14.0" text="Motivo" />
+                                    <TextField layoutX="64.0" layoutY="10.0" />
+                                    <TextField layoutX="15.0" layoutY="68.0" prefHeight="107.0" prefWidth="136.0" />
+                                    <TextField layoutX="159.0" layoutY="68.0" prefHeight="108.0" prefWidth="142.0" />
+                                    <TextField layoutX="310.0" layoutY="66.0" prefHeight="110.0" prefWidth="139.0" />
+                                    <Label layoutX="20.0" layoutY="41.0" text="Diagnostico" />
+                                    <Label layoutX="159.0" layoutY="41.0" text="Tratamiento" />
+                                    <Label layoutX="326.0" layoutY="41.0" text="Observaciones" />
+                                 </children>
+                              </AnchorPane>
+                          </content>
+                        </Tab>
+                      <Tab text="Receta y seguimiento">
+                        <content>
+                          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                                 <children>
+                                    <Label layoutX="19.0" layoutY="18.0" text="Motivo" />
+                                    <TextField layoutX="68.0" layoutY="14.0" />
+                                    <TextField layoutX="14.0" layoutY="71.0" prefHeight="107.0" prefWidth="136.0" />
+                                    <TextField layoutX="157.0" layoutY="71.0" prefHeight="108.0" prefWidth="142.0" />
+                                    <TextField layoutX="312.0" layoutY="70.0" prefHeight="110.0" prefWidth="139.0" />
+                                    <Label layoutX="19.0" layoutY="45.0" text="Diagnostico" />
+                                    <Label layoutX="150.0" layoutY="45.0" text="Tratamiento" />
+                                    <Label layoutX="312.0" layoutY="45.0" text="Observaciones" />
+                                 </children>
+                              </AnchorPane>
+                        </content>
+                      </Tab>
+                      <Tab text="Vacunas y desparasitaciones">
+                        <content>
+                          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="226.0" prefWidth="456.0">
+                                 <children>
+                                    <Label layoutX="32.0" layoutY="22.0" text="Motivo" />
+                                    <TextField layoutX="82.0" layoutY="18.0" />
+                                    <TextField layoutX="10.0" layoutY="66.0" prefHeight="107.0" prefWidth="136.0" />
+                                    <TextField layoutX="157.0" layoutY="66.0" prefHeight="108.0" prefWidth="142.0" />
+                                    <TextField layoutX="316.0" layoutY="64.0" prefHeight="110.0" prefWidth="139.0" />
+                                    <Label layoutX="19.0" layoutY="46.0" text="Diagnostico" />
+                                    <Label layoutX="157.0" layoutY="46.0" text="Tratamiento" />
+                                    <Label layoutX="316.0" layoutY="46.0" text="Observaciones" />
+                                    <Button layoutX="332.0" layoutY="186.0" mnemonicParsing="false" text="Guardar consulta" />
+                                 </children>
+                              </AnchorPane>
+                        </content>
+                      </Tab>
+                    </tabs>
+                  </TabPane>
+                  <Label layoutX="30.0" layoutY="321.0" />
+                  <Label layoutX="14.0" layoutY="339.0" />
+               </children>
+            </AnchorPane>
         </content>
       </Tab>
       <Tab text="pagos">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <TitledPane animated="false" collapsible="false" layoutX="14.0" layoutY="14.0" prefHeight="348.0" prefWidth="223.0" text="Registrar pago">
+                     <content>
+                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="322.0" prefWidth="240.0">
+                           <children>
+                              <Label layoutX="5.0" layoutY="17.0" text="Propietario" />
+                              <Button layoutX="17.0" layoutY="282.0" mnemonicParsing="false" text="Limpiar" />
+                              <Button layoutX="111.0" layoutY="282.0" mnemonicParsing="false" text="Registrar pago" />
+                              <Label layoutX="24.0" layoutY="54.0" text="Cita" />
+                              <Label layoutX="19.0" layoutY="98.0" text="Fecha" />
+                              <ComboBox layoutX="69.0" layoutY="12.0" prefHeight="26.0" prefWidth="138.0" />
+                              <ComboBox layoutX="69.0" layoutY="50.0" prefHeight="26.0" prefWidth="138.0" />
+                              <DatePicker layoutX="70.0" layoutY="94.0" prefHeight="26.0" prefWidth="136.0" />
+                              <Label layoutX="9.0" layoutY="129.0" text="Concepto" />
+                              <TextField layoutX="9.0" layoutY="147.0" prefHeight="42.0" prefWidth="202.0" />
+                              <Label layoutX="16.0" layoutY="207.0" text="Monto" />
+                              <TextField layoutX="65.0" layoutY="203.0" prefHeight="26.0" prefWidth="145.0" />
+                              <Label layoutX="11.0" layoutY="245.0" text="Metodo de pago" />
+                              <ComboBox layoutX="105.0" layoutY="240.0" prefHeight="26.0" prefWidth="105.0" />
+                           </children>
+                        </AnchorPane>
+                     </content>
+                  </TitledPane>
+                  <VBox layoutX="247.0" layoutY="61.0" prefHeight="266.0" prefWidth="462.0">
+                     <children>
+                        <Label />
+                        <TableView prefHeight="246.0" prefWidth="462.0">
+                           <columns>
+                              <TableColumn prefWidth="69.60003662109375" text="Fecha" />
+                              <TableColumn prefWidth="112.0" text="Propietario" />
+                              <TableColumn prefWidth="116.80001831054688" text="Concepto" />
+                              <TableColumn prefWidth="64.7999267578125" text="Monto" />
+                              <TableColumn prefWidth="96.0" text="Metodo" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+                  <Label layoutX="275.0" layoutY="328.0" prefHeight="18.0" prefWidth="119.0" text="Total del periodo:" />
+                  <Label layoutX="261.0" layoutY="14.0" text="Desde" />
+                  <DatePicker layoutX="306.0" layoutY="10.0" />
+                  <DatePicker layoutX="543.0" layoutY="10.0" />
+                  <Label layoutX="507.0" layoutY="14.0" text="Hasta" />
+                  <Label layoutX="261.0" layoutY="53.0" text="Propietario" />
+                  <ComboBox layoutX="335.0" layoutY="49.0" prefWidth="150.0" />
+                  <Button layoutX="613.0" layoutY="49.0" mnemonicParsing="false" text="Consultar" />
+               </children>
+            </AnchorPane>
         </content>
       </Tab>
   </tabs>
